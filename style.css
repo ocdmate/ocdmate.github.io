@@ -1,0 +1,157 @@
+/* OCD Mate landing site. Plain CSS, system fonts, no external requests. Mobile-first. */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f6f7f9;
+  --fg: #0d0d0d;
+  --muted: #4d4d4d;
+  --faint: #6b6b6b;
+  --border: rgba(0, 0, 0, .10);
+  --accent: #3a63d8;
+  --accent-hover: #2f54c0;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(58, 99, 216, .08);
+  --dark: #171717;
+  --radius: 12px;
+  --font: ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--fg);
+  background: var(--bg);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); }
+a:focus-visible, .btn:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+p { margin: 0 0 1em; }
+
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 720px; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--border); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--fg); text-decoration: none; }
+.brand img { width: 28px; height: 28px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 12px 22px;
+  border-radius: 10px; border: 1px solid transparent;
+  font: 600 16px/1.2 var(--font); text-decoration: none; text-align: center;
+  transition: background-color 120ms;
+}
+.btn-primary { background: var(--accent); color: var(--accent-fg); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--bg); color: var(--fg); border-color: rgba(0, 0, 0, .2); }
+.btn-secondary:hover { background: var(--bg-alt); }
+.btn-small { min-height: 40px; padding: 8px 16px; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+/* Hero */
+.hero { padding: 44px 0 40px; text-align: center; }
+.hero h1 { font-size: 36px; letter-spacing: -.02em; }
+.hero .sub { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 auto 28px; }
+.cta-row { display: flex; flex-direction: column; gap: 12px; align-items: stretch; max-width: 360px; margin: 0 auto; }
+.cta-note { font-size: 14px; color: var(--faint); margin: 14px 0 0; }
+.hero-shot {
+  margin: 36px auto 0; max-width: 420px;
+  border-radius: var(--radius); overflow: hidden;
+  background: var(--dark);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
+}
+.hero-shot figcaption { font-size: 13px; color: #b4b4b4; padding: 10px 14px; text-align: left; border-top: 1px solid rgba(255, 255, 255, .08); }
+
+/* Sections */
+section { padding: 48px 0; }
+.alt { background: var(--bg-alt); }
+.section-title { font-size: 28px; text-align: center; margin-bottom: 28px; letter-spacing: -.01em; }
+
+.benefits { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.benefit { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.benefit h3 { font-size: 19px; }
+.benefit p { margin: 0; color: var(--muted); }
+.benefit .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 8px; margin-bottom: 12px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 700;
+}
+
+/* Pricing */
+.plans { display: grid; gap: 16px; max-width: 760px; margin: 0 auto; }
+.plan { border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; background: var(--bg); display: flex; flex-direction: column; }
+.plan-pro { border: 2px solid var(--accent); }
+.plan h3 { font-size: 20px; margin-bottom: 6px; }
+.price { font-size: 34px; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+.price small { font-size: 16px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.price-alt { color: var(--muted); margin: 4px 0 0; }
+.plan ul { list-style: none; padding: 0; margin: 20px 0 24px; flex: 1; }
+.plan li { padding: 8px 0 8px 28px; position: relative; border-top: 1px solid var(--border); }
+.plan li:first-child { border-top: 0; }
+.plan li::before {
+  content: ""; position: absolute; left: 4px; top: 15px;
+  width: 12px; height: 7px;
+  border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+.plan .btn { width: 100%; }
+.plan .price-alt[aria-hidden] { display: none; }
+.price-note { max-width: 760px; margin: 20px auto 0; font-size: 15px; color: var(--muted); text-align: center; }
+
+/* FAQ */
+.faq details { border-bottom: 1px solid var(--border); }
+.faq details:first-of-type { border-top: 1px solid var(--border); }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 18px 36px 18px 0; position: relative;
+  font-weight: 600; font-size: 17px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  font-size: 24px; font-weight: 400; color: var(--faint);
+}
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--muted); margin: 0 0 18px; }
+
+/* Privacy band and footer */
+.privacy-band { text-align: center; }
+.privacy-band p { max-width: 680px; margin: 0 auto; color: var(--muted); }
+.privacy-band strong { color: var(--fg); }
+.site-footer { border-top: 1px solid var(--border); padding: 28px 0 36px; font-size: 14px; color: var(--faint); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+.site-footer a { color: var(--muted); }
+.site-footer p { margin: 0 0 6px; }
+
+/* Legal pages */
+.legal { padding: 40px 0 56px; }
+.legal h1 { font-size: 30px; }
+.legal .updated { color: var(--faint); font-size: 14px; margin-bottom: 28px; }
+.legal h2 { font-size: 19px; margin-top: 28px; }
+.legal ol { padding-left: 22px; }
+.legal li { margin-bottom: 12px; }
+.legal code { font-size: 14px; background: var(--bg-alt); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+/* Tablet and up */
+@media (min-width: 720px) {
+  .wrap { padding: 0 32px; }
+  .hero { padding: 72px 0 56px; }
+  .hero h1 { font-size: 52px; }
+  .hero .sub { font-size: 20px; }
+  .cta-row { flex-direction: row; justify-content: center; max-width: none; }
+  section { padding: 72px 0; }
+  .section-title { font-size: 34px; margin-bottom: 40px; }
+  .benefits { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .plans { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .plan .price-alt[aria-hidden] { display: block; }
+  .hero-shot { max-width: 980px; }
+}

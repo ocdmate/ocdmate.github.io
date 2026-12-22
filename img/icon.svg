@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Two offset folders: back one lighter, front one the brand blue, 8px transparent gap between. No text, no letters. -->
+  <defs>
+    <path id="front" d="M24 40h17a8 8 0 0 1 6 2.8l5 6.2h30a8 8 0 0 1 8 8v47a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z"/>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <rect width="128" height="128" fill="#fff"/>
+      <use href="#front" fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path mask="url(#cut)" fill="#8fadff" d="M48 16h16a8 8 0 0 1 6 2.8l5 6.2h29a8 8 0 0 1 8 8v47a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8V24a8 8 0 0 1 8-8z"/>
+  <use href="#front" fill="#4f7cff"/>
+</svg>
